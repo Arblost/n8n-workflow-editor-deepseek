@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Editor - Estilo n8n</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="plus-buttons.css">
+    <link rel="stylesheet" href="ai-chat.css">
+    <link rel="stylesheet" href="workflow-templates.css">
+</head>
+
+<body>
+    <!-- Sidebar con nodos -->
+    <div class="sidebar">
+        <h2>Nodos</h2>
+        <div class="node-palette">
+            <h4 class="palette-section">TRIGGERS</h4>
+            <div class="node-item" draggable="true" data-type="manual-trigger">
+                <span class="node-icon">&#9889;</span>
+                <span>Manual Trigger</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="webhook">
+                <span class="node-icon">&#128279;</span>
+                <span>Webhook Trigger</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="google-form">
+                <span class="node-icon">&#128203;</span>
+                <span>Form Submission Trigger</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="schedule-trigger">
+                <span class="node-icon">&#128337;</span>
+                <span>Schedule Trigger</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="app-event-trigger">
+                <span class="node-icon">&#128276;</span>
+                <span>App Event Trigger</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="chat-message-trigger">
+                <span class="node-icon">&#128172;</span>
+                <span>Chat Message Trigger</span>
+            </div>
+            
+            <h4 class="palette-section">AI</h4>
+            <div class="node-item" draggable="true" data-type="ai-agent">
+                <span class="node-icon">&#129302;</span>
+                <span>AI Agent</span>
+                <span class="badge-new">NEW</span>
+            </div>
+            
+            <h4 class="palette-section">Messaging</h4>
+            <div class="node-item" draggable="true" data-type="slack">
+                <span class="node-icon">&#128172;</span>
+                <span>Slack</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="discord">
+                <span class="node-icon">&#127918;</span>
+                <span>Discord</span>
+            </div>
+            
+            <h4 class="palette-section">Data</h4>
+            <div class="node-item" draggable="true" data-type="google-sheets">
+                <span class="node-icon">&#128202;</span>
+                <span>Google Sheets</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="http-request">
+                <span class="node-icon">&#127760;</span>
+                <span>HTTP Request</span>
+            </div>
+            
+            <h4 class="palette-section">Logic</h4>
+            <div class="node-item" draggable="true" data-type="function">
+                <span class="node-icon">&#9881;</span>
+                <span>Function</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="code">
+                <span class="node-icon">&#128187;</span>
+                <span>Code</span>
+                <span class="badge-new">NEW</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="if">
+                <span class="node-icon">&#128256;</span>
+                <span>IF</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="set">
+                <span class="node-icon">&#128221;</span>
+                <span>Set</span>
+            </div>
+            <div class="node-item" draggable="true" data-type="respond-webhook">
+                <span class="node-icon">&#128172;</span>
+                <span>Respond to Webhook</span>
+                <span class="badge-new">NEW</span>
+            </div>
+        </div>
+
+        <div class="sheets-config">
+            <h3>Google Sheets</h3>
+            <input type="text" id="sheets-url" placeholder="Pega el link de Google Sheets">
+            <button id="connect-sheets">Conectar</button>
+            <div id="sheets-status"></div>
+        </div>
+    </div>
+
+    <!-- Canvas principal -->
+    <div class="canvas-container">
+        <div class="toolbar">
+            <button id="run-workflow">&#9654; Ejecutar</button>
+                        <button id="stop-workflow" style="display: none; background: #e94560;">&#9632; Detener</button>
+                        
+            <button id="save-workflow">&#128190; Guardar</button>
+            <button id="clear-canvas">&#128465; Limpiar</button>
+            <button id="zoom-in">&#128269;+</button>
+            <button id="zoom-out">&#128269;-</button>
+            
+        </div>
+        <svg id="connections-svg"></svg>
+        <div id="canvas" class="canvas"></div>
+    </div>
+
+    <!-- Panel de propiedades -->
+    <div class="properties-panel" id="properties-panel">
+        <h3>Propiedades</h3>
+        <div id="properties-content">
+        </div>
+    </div>
+
+    <!-- Modal para configuracion de nodo -->
+    <div id="node-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modal-header">
+                <h3 id="modal-title">Configurar Nodo</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body-wrapper">
+                <div id="modal-body"></div>
+                <button id="save-node-config">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sheets-loader.js"></script>
+    <script src="app.js"></script>
+    <script src="multi-sheet.js"></script>
+    <script src="sheets-crud.js"></script>
+    <script src="console-panel.js"></script>
+    <script src="table-manager.js"></script>
+    <script src="sheets-node-config.js"></script>
+    <script src="appscript-generator.js"></script>
+    <script src="ai-chat.js"></script>
+    <script src="workflow-templates.js"></script>
+        <script src="webhook-config.js"></script>
+            <script src="ai-agent-config.js"></script>
+                <script src="background-executor.js"></script>
+    <script>
+        document.getElementById('connect-sheets').onclick = connectSheetsNew;
+
+                // Registrar Service Worker para ejecucion en segundo plano
+                if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(registration => {
+                    console.log('Service Worker registrado:', registration.scope);
+                })
+                .catch(error => {
+                    console.log('Error al registrar Service Worker:', error);
+                });
+        }
+    </script>
+</body>
+
+</html>

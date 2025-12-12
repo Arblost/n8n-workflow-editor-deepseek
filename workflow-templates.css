@@ -1,0 +1,447 @@
+/* ========================================
+   WORKFLOW TEMPLATES - Estilos
+   ======================================== */
+
+/* Botón toggle de plantillas */
+.save-template-toggle {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.save-template-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    width: auto;
+    border-radius: 28px;
+    padding: 0 20px;
+}
+
+.save-template-toggle svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+    flex-shrink: 0;
+}
+
+.save-template-toggle .template-btn-text {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 8px;
+    white-space: nowrap;
+    max-width: 0;
+    overflow: hidden;
+    transition: max-width 0.3s ease, margin 0.3s ease;
+}
+
+.save-template-toggle:hover .template-btn-text {
+    max-width: 100px;
+}
+
+/* Modal de templates */
+.templates-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.templates-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.templates-modal-content {
+    background: #1a1a2e;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.templates-modal.open .templates-modal-content {
+    transform: scale(1) translateY(0);
+}
+
+/* Header del modal */
+.templates-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.templates-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.templates-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.templates-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Body del modal */
+.templates-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    max-height: calc(85vh - 80px);
+}
+
+/* Sección de guardar */
+.save-workflow-section h4,
+.saved-workflows-section h4,
+.import-export-section h4 {
+    margin: 0 0 16px 0;
+    color: #e0e0e0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.save-workflow-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.save-workflow-form input,
+.save-workflow-form textarea {
+    background: #16213e;
+    border: 1px solid #2a2a4a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #e0e0e0;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.save-workflow-form input:focus,
+.save-workflow-form textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.save-workflow-form input::placeholder,
+.save-workflow-form textarea::placeholder {
+    color: #666;
+}
+
+.save-template-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.save-template-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Separador */
+.templates-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2a2a4a, transparent);
+    margin: 24px 0;
+}
+
+/* Búsqueda */
+.templates-search {
+    margin-bottom: 16px;
+}
+
+.templates-search input {
+    width: 100%;
+    background: #16213e;
+    border: 1px solid #2a2a4a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: #e0e0e0;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.templates-search input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Lista de templates */
+.templates-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.templates-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.templates-list::-webkit-scrollbar-track {
+    background: #16213e;
+    border-radius: 3px;
+}
+
+.templates-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+
+/* Item de template */
+.template-item {
+    background: #16213e;
+    border: 1px solid #2a2a4a;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.template-item:hover {
+    border-color: #667eea;
+    transform: translateX(4px);
+}
+
+.template-info {
+    flex: 1;
+    cursor: pointer;
+}
+
+.template-name {
+    color: #e0e0e0;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.template-description {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.template-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.template-meta span {
+    color: #666;
+    font-size: 12px;
+}
+
+.template-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.template-tag {
+    background: rgba(102, 126, 234, 0.2);
+    color: #667eea;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+/* Acciones del template */
+.template-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.template-action-btn {
+    background: #2a2a4a;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.template-action-btn:hover {
+    transform: scale(1.1);
+}
+
+.template-action-btn.load-btn:hover {
+    background: #4ecca3;
+}
+
+.template-action-btn.export-btn:hover {
+    background: #667eea;
+}
+
+.template-action-btn.delete-btn:hover {
+    background: #e94560;
+}
+
+/* Sin templates */
+.no-templates {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.no-templates span {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.no-templates p {
+    margin: 0 0 8px 0;
+    color: #888;
+    font-size: 15px;
+}
+
+.no-templates small {
+    color: #555;
+    font-size: 13px;
+}
+
+/* Importar/Exportar */
+.import-export-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.export-btn,
+.import-btn {
+    flex: 1;
+    background: #2a2a4a;
+    border: 1px solid #3a3a5a;
+    color: #e0e0e0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.export-btn:hover {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+.import-btn:hover {
+    background: #4ecca3;
+    border-color: #4ecca3;
+}
+
+/* Notificación */
+.template-notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border: 1px solid #667eea;
+    z-index: 3000;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.template-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .templates-modal-content {
+        width: 95%;
+        max-height: 90vh;
+    }
+    
+    .templates-modal-body {
+        padding: 16px;
+    }
+    
+    .import-export-buttons {
+        flex-direction: column;
+    }
+    
+    .save-template-toggle {
+        bottom: 80px;
+        right: 15px;
+    }
+}
